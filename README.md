@@ -16,6 +16,26 @@
 
 The current runtime uses Python for scene validation and frame evaluation, Swift for native macOS rendering, and a portable SVG renderer on supported systems. FFmpeg handles video encoding. The renderer runs locally. Your agent supplies the creative plan.
 
+## Agent skill and starter scenes
+
+The [Motiokit skill](codebase/skills/motiokit/SKILL.md) turns a brief into a timed shot list, sets visual priorities, and guides the agent through preview critique and layer edits. With a standalone MCP connection, give your agent the skill file alongside the tools.
+
+> Animate my SVG as a three-second square reveal. Use the brand colors, hold the final mark for at least a second, and show me the opening, reveal, and final pose before export.
+
+| Starter | Format at 30 fps | Editable elements |
+| --- | --- | --- |
+| [Logo reveal](codebase/skills/motiokit/assets/reveal/) | 1080 × 1080 · 3 s | SVG mark, expanding disc, and halo |
+| [Comparison](codebase/skills/motiokit/assets/comparison/) | 1280 × 720 · 4 s | Five sample bars, staggered entrances, and accent color |
+| [Orbit loop](codebase/skills/motiokit/assets/orbit/) | 1080 × 1920 · 4 s | Twelve ellipse rotations and a pulsing center |
+
+Copy a starter into a fresh folder to keep its assets together. For example, after setup, run these commands from the repository root and open `my-reveal/preview.png`.
+
+```sh
+cp -R codebase/skills/motiokit/assets/reveal my-reveal
+python3 codebase/motion.py --workspace my-reveal validate_scene '{"path":"scene.json"}'
+python3 codebase/motion.py --workspace my-reveal preview_sheet '{"path":"scene.json","output":"preview.png","times":[0,0.5,1,2.95],"columns":4}'
+```
+
 ## Try the example
 
 Use Python 3.10+ for portable rendering. The native macOS path supports Python 3.9 when an H.264 encoder is available. `setup` installs the pinned renderer and encoder dependencies when needed.
@@ -83,4 +103,4 @@ Build the plugin marketplace, Python archive, and npm package with Python, npm, 
 python3 -B codebase/package_plugin.py --one-time-key
 ```
 
-Packages are written to `dist/`. The build also produces a standalone agent skill when `codebase/skills/motiokit/SKILL.md` is available locally. For a public release, replace `--one-time-key` with `--signing-key /absolute/path/to/key` and keep the key outside the repository.
+Packages are written to `dist/`. The plugin, standalone skill ZIP, and npm archive include the agent instructions and all three starter directories. The Python archive contains the runtime only. For a public release, replace `--one-time-key` with `--signing-key /absolute/path/to/key` and keep the key outside the repository.

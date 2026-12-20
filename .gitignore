@@ -13,3 +13,4 @@ __pycache__/
 # Local documentation
 *.[mM][dD]
 !/README.md
+!/codebase/skills/motiokit/SKILL.md
