@@ -1,0 +1,29 @@
+{
+  "project": {"name":"Night Shift","resolution":[960,540],"duration":4,"fps":30},
+  "design": {"name":"Studio","palette":{"ink":"#111325","type":"#FFF6DF","accent":"#C9FF68"}},
+  "scene": {
+    "background":"$ink","bpm":120,
+    "audio":[{"source":"assets/night-shift.wav","volume":0.85}],
+    "components": {
+      "pulse":[
+        {"id":"stem","type":"rect","width":14,"height":42,"radius":7,"fill":"$accent",
+         "loop":{"beat":2},"animation":{"height":[{"time":0,"value":20},{"time":{"beat":1},"value":86,"easing":"ease_in_out_cubic"},{"time":{"beat":2},"value":20,"easing":"ease_in_out_cubic"}]}}
+      ]
+    },
+    "layers":[
+      {"id":"glow","type":"ellipse","position":[770,270],"width":322,"height":322,"fill":"#6033E8","blur":44,"opacity":0.58},
+      {"id":"dial","type":"group","position":[748,270],"animation":{"rotation":[{"time":0,"value":-60},{"time":{"beat":4},"value":0,"easing":{"bezier":[0.2,0.8,0.2,1]}}]}},
+      {"id":"disc","type":"ellipse","parent":"dial","width":334,"height":334,"gradient":["#7346FF","#FF786C"],"stroke":"$type","strokeWidth":2},
+      {"id":"orbit","type":"ellipse","parent":"dial","width":265,"height":265,"fill":"$ink"},
+      {"id":"bars","type":"instance","component":"pulse","parent":"dial","position":[-84,0],"repeat":{"count":7,"offset":[28,0],"stagger":{"beat":0.15}}},
+      {"id":"tag","type":"text","text":"MOTIOKIT    /    01","fontSize":21,"weight":700,"position":[66,95],"align":"start","fill":"$accent"},
+      {"id":"headline","type":"text","text":"Night Shift","fontSize":90,"weight":700,"position":[60,259],"align":"start","fill":"$type",
+       "shadow":{"x":0,"y":8,"blur":6,"color":"#000000"},
+       "animation":{"position":[{"time":0,"value":[60,290]},{"time":{"beat":2},"value":[60,259],"easing":{"spring":[6,1]}}],"opacity":[{"time":0,"value":0},{"time":0.4,"value":1}]}},
+      {"id":"rule","type":"rect","position":[296,383],"width":460,"height":4,"radius":2,"fill":"$type","opacity":0.4},
+      {"id":"cursor","type":"ellipse","width":18,"height":18,"fill":"$accent","motionPath":[[66,383],[526,383]],"animation":{"progress":[{"time":0,"value":0},{"time":4,"value":1}]}},
+      {"id":"play","type":"path","width":20,"height":24,"d":"M0 0 L20 12 L0 24 Z","fill":"$accent","position":[76,440]},
+      {"id":"caption","type":"text","position":[105,440],"align":"start","fontSize":23,"text":"Studio sessions","fill":"$type"}
+    ]
+  }
+}

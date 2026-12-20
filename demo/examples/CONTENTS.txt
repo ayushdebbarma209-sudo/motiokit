@@ -5,3 +5,9 @@ assets/       SVG lettering, guides, geometric shapes and Motiokit wordmark
 
 The scene contains the color palette, layer order, transforms and keyframes.
 The corresponding MP4 and preview sheets are in ../output/.
+
+Night Shift
+
+title.json                Four-second title sequence with editable text,
+                          a repeated pulse component and 120 BPM timing
+assets/night-shift.wav    Original soundtrack
