@@ -1,11 +1,11 @@
 ---
 name: motiokit
-description: Create or revise editable 2D motion graphics with Motiokit. Use for animated SVG logos, shape loops, chart reveals, short social reels, and preview or MP4 requests involving a Motiokit JSON scene.
+description: Create or revise editable 2D motion graphics with Motiokit. Use for editable titles, animated SVG logos, audio-backed clips, shape loops, chart reveals, short social reels, and preview or MP4 requests involving a Motiokit JSON scene.
 ---
 
 # Motiokit
 
-Choose this engine when the shot can be built from rectangles, ellipses and static SVGs animated by position, uniform scale, rotation and opacity. For lettering, use outlined SVG artwork. If the brief depends on footage editing, audio mixing or 3D, explain the gap and identify the 2D elements that can be delivered separately.
+Use Motiokit for layered 2D compositions. Prefer editable text for copy and outlined SVGs for exact lettering across machines. For text, groups, paths, effects, media layers or animated styles, check `extended_renderer.ready` and run setup with Python 3.10+ if needed. Check FFmpeg for audio, video clips, WebM and multiple sizes.
 
 ## From brief to shot list
 
@@ -40,13 +40,24 @@ For a custom scene, call `create_project` with project settings, then `apply_sce
 - Start with 6–12 frames for a quick accent and 15–30 for a primary move at 30 FPS. Stagger related objects by 2–4 frames when they should read as a group. Lengthen the hold for detailed artwork. Adapt these starting points to the brief.
 - Use `ease_out_cubic` for a clear arrival, `ease_in_out_cubic` for a reversible gesture and `linear` for constant speed. Avoid overshoot on quantities. Easing belongs to the arriving key. Times increase strictly. Tracks override static values and hold their first and last poses outside the keyed range.
 
+## Scene fields
+
+- Text example: `{"id":"title","type":"text","text":"Night Shift","font":"Helvetica","fontSize":80,"weight":700,"align":"middle","fill":"#FFFFFF"}`. Use installed fonts. Set `align` to start, middle or end. Insert explicit line breaks. Review line widths and glyph coverage on the rendering host.
+- Give `path` an SVG `d` string plus width and height. Its origin is the top left of that box. Shape and text paint accepts `stroke`, `strokeWidth`, and a horizontal `gradient` array of 2–16 colors in place of fill. Effects include `blur` in pixels, `shadow` with x, y, blur, opacity and color, and a `mask` path in local coordinates relative to the layer anchor.
+- Use `import_asset` with a direct public HTTPS `url` and fresh workspace `output` for PNG, JPEG or self-contained SVG up to 8 MiB. Use the final URL without redirects. Keep local copies beside the project. For `image` and `video` provide relative source, width and height. Video accepts MP4, MOV or WebM. Set `trim` for the source offset and `delay` for the entrance. Clips are sampled frame by frame and disappear at end of stream.
+- A `group` has transforms and no geometry. Set a child's `parent` to its parent's ID. Child positions default to local [0,0]. A parent's children render above it as one branch. Store reusable arrays of layers in `scene.components`. A layer with `"type":"instance","component":"pulse"` renders that array with its own transform and clock.
+- Set `scene.bpm` (default 120). Key time, layer delay, loop period and stagger accept seconds or `{"beat":2}`. A delay hides the layer until its clock starts. A loop restarts local time. For six copies try `"repeat":{"count":6,"offset":[35,0],"stagger":{"beat":0.25}}`. Optional rotation adds degrees per copy. Numeric keys accept `timeStep` in seconds and `valueStep` per copy. Inspect the source ID for shared edits or a generated ID like `bars-2/stem` for an individual override. The expanded limit is 256 layers.
+- Track `fill` for solid color, `width` and `height` for shapes and images, `radius` for rectangles, `fontSize` for text and `scaleX` or `scaleY` for axis multipliers. For path motion, give `motionPath` two, three or four [x,y] points and animate `progress` from 0 to 1. This replaces position along a line, quadratic or cubic curve. Custom arrival easing accepts `{"bezier":[0.2,0.8,0.2,1]}` or `{"spring":[6,1]}` for decay and cycles.
+- Mix up to 16 tracks in `scene.audio`. For example, `[{"source":"bed.wav","volume":0.25},{"source":"voice.mp3","start":1,"trim":0.2,"duration":3}]`. Timing is in seconds. To include a clip's sound, add its MP4 or MOV as a separate track. Check levels in the exported movie. A PNG preview is silent.
+- Choose an MP4 or WebM master by extension. Optional `deliveries` takes up to six objects such as `{"output":"square.mp4","resolution":[1080,1080],"fit":"contain"}`. Use even dimensions up to 4096. Contain pads, cover center-crops. Check important content in the destination framing.
+
 ## Review and revise
 
 1. Inspect the saved scene and run `validate_scene`. Fix errors by field path. Render a `preview_sheet` at the opening, each main pose, before and after transitions, and the last displayed frame. Inspect the actual PNG. Use `preview_frame` at adjacent frames around uncertain overlaps or jumps.
 2. Judge the intended focal point at thumbnail size, then check edges, contrast, alignment and occlusion at full size. Compare successive poses for changes of direction, dead time and readable holds. Rank missing information and clipping above cosmetic polish.
 3. Write each finding as time, layer ID, visible problem and correction. For example, at 1.0 s the mark touches the rim, so reduce its width and height proportionally. Inspect that layer, then `edit_scene` by ID. Objects merge, arrays replace entire tracks and null removes a property. Preserve unaffected keys.
 4. Inspect and validate again. Re-render the same timestamps and compare. Repeat until the brief is met. If the user requested review, wait for their acceptance. Otherwise accept only after inspecting the revised frames.
-5. Pass the current `preview_id` as `accepted_preview` to `render_video`. Scene or SVG edits require a new preview. Choose fresh output paths unless the user approved replacing that specific file with `overwrite: true`. Deliver the editable JSON, relative assets and exported MP4, distinguishing verified output from planned work.
+5. Pass the current `preview_id` as `accepted_preview` to `render_video`. Scene or SVG edits require a new preview. Choose fresh output paths unless the user approved replacing that specific file with `overwrite: true`. Deliver the editable JSON, relative assets and exported videos, distinguishing verified output from planned work.
 
 ## Terminal fallback
 

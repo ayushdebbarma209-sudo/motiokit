@@ -8,7 +8,7 @@
     "motiokit-mcp": "bin/motiokit-mcp.cjs"
   },
   "files": [
-    "bin", "motion.py", "scene.py", "portable.py", "distribution.py", "native/main.swift",
+    "bin", "motion.py", "scene.py", "timeline.py", "media.py", "portable.py", "distribution.py", "native/main.swift",
     "requirements.lock", "plugin.json", "mcp.json", ".claude-plugin", ".codex-plugin",
     "codex-mcp.json", "skills/motiokit/SKILL.md", "skills/motiokit/assets"
   ],

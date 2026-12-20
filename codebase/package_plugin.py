@@ -13,7 +13,7 @@ from distribution import VERSION
 ROOT = Path(__file__).resolve().parent
 PROJECT = ROOT.parent
 DIST = PROJECT / "dist"
-ENGINE = ["motion.py", "scene.py", "portable.py", "distribution.py", "native/main.swift",
+ENGINE = ["motion.py", "scene.py", "timeline.py", "media.py", "portable.py", "distribution.py", "native/main.swift",
           "requirements.lock"]
 MANIFESTS = ["plugin.json", "mcp.json", ".codex-plugin/plugin.json",
              "codex-mcp.json", ".claude-plugin/plugin.json"]
