@@ -64,9 +64,10 @@ Replace `config mcp` with `config codex` for Codex TOML or `config claude` for C
 | Path | Contents |
 | --- | --- |
 | [`codebase/`](codebase/) | CLI, MCP server, scene engine, renderers, manifests, and package builder |
-| [`demo/examples/`](demo/examples/) | Editable sample project, SVG assets, and design rules |
-| [`demo/output/`](demo/output/) | Sample MP4 and preview images |
-| [`tests/`](tests/) | Regression checks |
+| [`demo/examples/`](demo/examples/) | Editable JSON scene and SVG artwork for *Point, Path, Motion* |
+| [`demo/output/`](demo/output/) | 10-second MP4, preview sheets, and transition frames |
+| [`docs/`](docs/) | Original product requirements and acceptance criteria |
+| [`tests/`](tests/) | Regression tests for scene validation, animation, MCP edits, and preview approval |
 
 ## Develop and package
 
