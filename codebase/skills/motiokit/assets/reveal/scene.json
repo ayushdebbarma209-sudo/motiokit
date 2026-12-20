@@ -1,0 +1,133 @@
+{
+  "project": {
+    "name": "Fold",
+    "resolution": [
+      1080,
+      1080
+    ],
+    "fps": 30,
+    "duration": 3
+  },
+  "design": {
+    "name": "Fold",
+    "palette": {
+      "paper": "#17213B",
+      "sun": "#FFAC54",
+      "rim": "#263456"
+    }
+  },
+  "scene": {
+    "background": "$paper",
+    "layers": [
+      {
+        "id": "halo",
+        "type": "ellipse",
+        "width": 780,
+        "height": 780,
+        "position": [
+          540,
+          540
+        ],
+        "fill": "$rim",
+        "animation": {
+          "scale": [
+            {
+              "time": 0,
+              "value": 0.2,
+              "easing": "ease_out_cubic"
+            },
+            {
+              "time": 0.8,
+              "value": 1,
+              "easing": "ease_out_cubic"
+            },
+            {
+              "time": 1.45,
+              "value": 0.81,
+              "easing": "ease_in_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "disc",
+        "type": "ellipse",
+        "width": 580,
+        "height": 580,
+        "position": [
+          540,
+          540
+        ],
+        "fill": "$sun",
+        "animation": {
+          "scale": [
+            {
+              "time": 0,
+              "value": 0.12,
+              "easing": "ease_out_cubic"
+            },
+            {
+              "time": 0.3,
+              "value": 0.12,
+              "easing": "ease_out_cubic"
+            },
+            {
+              "time": 1.1,
+              "value": 1,
+              "easing": "ease_out_back"
+            }
+          ]
+        }
+      },
+      {
+        "id": "mark",
+        "type": "svg",
+        "source": "reveal.svg",
+        "width": 350,
+        "height": 350,
+        "position": [
+          540,
+          540
+        ],
+        "animation": {
+          "rotation": [
+            {
+              "time": 0.65,
+              "value": -35,
+              "easing": "ease_out_cubic"
+            },
+            {
+              "time": 1.5,
+              "value": 0,
+              "easing": "ease_out_cubic"
+            }
+          ],
+          "opacity": [
+            {
+              "time": 0.65,
+              "value": 0,
+              "easing": "ease_out_cubic"
+            },
+            {
+              "time": 1.05,
+              "value": 1,
+              "easing": "ease_out_cubic"
+            }
+          ],
+          "scale": [
+            {
+              "time": 0.65,
+              "value": 0.6,
+              "easing": "ease_out_cubic"
+            },
+            {
+              "time": 1.35,
+              "value": 1,
+              "easing": "ease_out_cubic"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

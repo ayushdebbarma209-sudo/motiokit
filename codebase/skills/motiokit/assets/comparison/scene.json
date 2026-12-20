@@ -1,0 +1,220 @@
+{
+  "project": {
+    "name": "Five values",
+    "resolution": [
+      1280,
+      720
+    ],
+    "fps": 30,
+    "duration": 4
+  },
+  "design": {
+    "name": "Five values",
+    "palette": {
+      "paper": "#F8F3E8",
+      "grid": "#D6D2C6",
+      "ink": "#173E3A",
+      "accent": "#E9552F"
+    }
+  },
+  "scene": {
+    "background": "$paper",
+    "layers": [
+      {
+        "id": "grid-0",
+        "type": "rect",
+        "width": 1000,
+        "height": 2,
+        "position": [
+          640,
+          160
+        ],
+        "fill": "$grid"
+      },
+      {
+        "id": "grid-1",
+        "type": "rect",
+        "width": 1000,
+        "height": 2,
+        "position": [
+          640,
+          300
+        ],
+        "fill": "$grid"
+      },
+      {
+        "id": "grid-2",
+        "type": "rect",
+        "width": 1000,
+        "height": 2,
+        "position": [
+          640,
+          440
+        ],
+        "fill": "$grid"
+      },
+      {
+        "id": "bar-1",
+        "type": "rect",
+        "width": 130,
+        "height": 169,
+        "position": [
+          260,
+          519.5
+        ],
+        "fill": "$ink",
+        "radius": 24
+      },
+      {
+        "id": "bar-2",
+        "type": "rect",
+        "width": 130,
+        "height": 294,
+        "position": [
+          450,
+          457.0
+        ],
+        "fill": "$ink",
+        "radius": 24,
+        "animation": {
+          "position": [
+            {
+              "time": 0.3,
+              "value": [
+                450,
+                729.0
+              ],
+              "easing": "ease_out_cubic"
+            },
+            {
+              "time": 1.1,
+              "value": [
+                450,
+                457.0
+              ],
+              "easing": "ease_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "bar-3",
+        "type": "rect",
+        "width": 130,
+        "height": 244,
+        "position": [
+          640,
+          482.0
+        ],
+        "fill": "$ink",
+        "radius": 24,
+        "animation": {
+          "position": [
+            {
+              "time": 0.6,
+              "value": [
+                640,
+                704.0
+              ],
+              "easing": "ease_out_cubic"
+            },
+            {
+              "time": 1.4,
+              "value": [
+                640,
+                482.0
+              ],
+              "easing": "ease_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "bar-4",
+        "type": "rect",
+        "width": 130,
+        "height": 389,
+        "position": [
+          830,
+          409.5
+        ],
+        "fill": "$ink",
+        "radius": 24,
+        "animation": {
+          "position": [
+            {
+              "time": 0.9,
+              "value": [
+                830,
+                776.5
+              ],
+              "easing": "ease_out_cubic"
+            },
+            {
+              "time": 1.7,
+              "value": [
+                830,
+                409.5
+              ],
+              "easing": "ease_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "bar-5",
+        "type": "rect",
+        "width": 130,
+        "height": 469,
+        "position": [
+          1020,
+          369.5
+        ],
+        "fill": "$accent",
+        "radius": 24,
+        "animation": {
+          "position": [
+            {
+              "time": 1.2,
+              "value": [
+                1020,
+                816.5
+              ],
+              "easing": "ease_out_cubic"
+            },
+            {
+              "time": 2.0,
+              "value": [
+                1020,
+                369.5
+              ],
+              "easing": "ease_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "floor",
+        "type": "rect",
+        "width": 1280,
+        "height": 140,
+        "position": [
+          640,
+          650
+        ],
+        "fill": "$paper"
+      },
+      {
+        "id": "baseline",
+        "type": "rect",
+        "width": 1000,
+        "height": 4,
+        "position": [
+          640,
+          580
+        ],
+        "fill": "$ink"
+      }
+    ]
+  }
+}

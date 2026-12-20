@@ -1,4 +1,4 @@
-"""Motiokit packages, optional agent skill, release checksums and signatures."""
+"""Motiokit packages, agent skill, starter scenes, checksums and signatures."""
 import argparse
 import hashlib
 import json
@@ -18,6 +18,8 @@ ENGINE = ["motion.py", "scene.py", "portable.py", "distribution.py", "native/mai
 MANIFESTS = ["plugin.json", "mcp.json", ".codex-plugin/plugin.json",
              "codex-mcp.json", ".claude-plugin/plugin.json"]
 SKILL = "skills/motiokit/SKILL.md"
+STARTERS = ["assets/reveal/scene.json", "assets/reveal/reveal.svg",
+            "assets/comparison/scene.json", "assets/orbit/scene.json", "assets/orbit/orbit.svg"]
 
 
 def copy_files(destination, names):
@@ -50,13 +52,7 @@ def plugin_tree(folder):
     folder.mkdir()
     copy_files(folder, [*ENGINE, *MANIFESTS, "package.json",
                         "bin/motiokit.cjs", "bin/motiokit-mcp.cjs"])
-    if (ROOT / SKILL).is_file():
-        copy_files(folder, [SKILL])
-    else:
-        manifest = folder / ".codex-plugin/plugin.json"
-        metadata = json.loads(manifest.read_text(encoding="utf-8"))
-        metadata.pop("skills", None)
-        write_json(manifest, metadata)
+    copy_files(folder, [SKILL, *(Path(SKILL).parent / name for name in STARTERS)])
     (folder / "bin/motiokit.cjs").chmod(0o755)
     (folder / "bin/motiokit-mcp.cjs").chmod(0o755)
 
@@ -78,7 +74,7 @@ def build_marketplace(plugin, folder):
 def build_skill(plugin, folder):
     skill = folder / "motiokit"
     copy_files(skill / "scripts", ENGINE)
-    (skill / "SKILL.md").write_bytes((plugin / SKILL).read_bytes())
+    shutil.copytree((plugin / SKILL).parent, skill, dirs_exist_ok=True)
 
 def build_npm(plugin, stage):
     copy_files(plugin, ["package.json", "bin/motiokit.cjs", "bin/motiokit-mcp.cjs"])
@@ -140,11 +136,8 @@ def main():
         plugin_tree(plugin)
         build_marketplace(plugin, stage / "marketplace")
         compress(stage / "marketplace", stage / "motiokit-plugin.zip")
-        if (plugin / SKILL).is_file():
-            build_skill(plugin, stage / "skill")
-            compress(stage / "skill", stage / "motiokit-skill.zip")
-        else:
-            print(f"Skipping optional agent skill because {SKILL} is missing")
+        build_skill(plugin, stage / "skill")
+        compress(stage / "skill", stage / "motiokit-skill.zip")
         build_cli(stage / "motiokit.pyz")
         build_npm(plugin, stage)
         artifacts = sorted(path for path in stage.glob("motiokit*") if path.is_file())

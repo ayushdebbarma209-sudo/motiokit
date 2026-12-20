@@ -10,7 +10,7 @@
   "files": [
     "bin", "motion.py", "scene.py", "portable.py", "distribution.py", "native/main.swift",
     "requirements.lock", "plugin.json", "mcp.json", ".claude-plugin", ".codex-plugin",
-    "codex-mcp.json", "skills/motiokit/SKILL.md"
+    "codex-mcp.json", "skills/motiokit/SKILL.md", "skills/motiokit/assets"
   ],
   "engines": {"node": ">=18"}
 }

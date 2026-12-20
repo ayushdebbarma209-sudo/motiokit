@@ -1,0 +1,413 @@
+{
+  "project": {
+    "name": "Breathing orbit",
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "duration": 4
+  },
+  "design": {
+    "name": "Breathing orbit",
+    "palette": {
+      "paper": "#16112D",
+      "signal": "#DAFF68"
+    }
+  },
+  "scene": {
+    "background": "$paper",
+    "layers": [
+      {
+        "id": "orbit-1",
+        "type": "svg",
+        "source": "orbit.svg",
+        "width": 860,
+        "height": 860,
+        "position": [
+          540,
+          960
+        ],
+        "animation": {
+          "rotation": [
+            {
+              "time": 0,
+              "value": 0,
+              "easing": "linear"
+            },
+            {
+              "time": 2,
+              "value": 90.0,
+              "easing": "ease_in_out_cubic"
+            },
+            {
+              "time": 4,
+              "value": 180,
+              "easing": "ease_in_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "orbit-2",
+        "type": "svg",
+        "source": "orbit.svg",
+        "width": 860,
+        "height": 860,
+        "position": [
+          540,
+          960
+        ],
+        "animation": {
+          "rotation": [
+            {
+              "time": 0,
+              "value": 15,
+              "easing": "linear"
+            },
+            {
+              "time": 2,
+              "value": 97.5,
+              "easing": "ease_in_out_cubic"
+            },
+            {
+              "time": 4,
+              "value": 195,
+              "easing": "ease_in_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "orbit-3",
+        "type": "svg",
+        "source": "orbit.svg",
+        "width": 860,
+        "height": 860,
+        "position": [
+          540,
+          960
+        ],
+        "animation": {
+          "rotation": [
+            {
+              "time": 0,
+              "value": 30,
+              "easing": "linear"
+            },
+            {
+              "time": 2,
+              "value": 105.0,
+              "easing": "ease_in_out_cubic"
+            },
+            {
+              "time": 4,
+              "value": 210,
+              "easing": "ease_in_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "orbit-4",
+        "type": "svg",
+        "source": "orbit.svg",
+        "width": 860,
+        "height": 860,
+        "position": [
+          540,
+          960
+        ],
+        "animation": {
+          "rotation": [
+            {
+              "time": 0,
+              "value": 45,
+              "easing": "linear"
+            },
+            {
+              "time": 2,
+              "value": 112.5,
+              "easing": "ease_in_out_cubic"
+            },
+            {
+              "time": 4,
+              "value": 225,
+              "easing": "ease_in_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "orbit-5",
+        "type": "svg",
+        "source": "orbit.svg",
+        "width": 860,
+        "height": 860,
+        "position": [
+          540,
+          960
+        ],
+        "animation": {
+          "rotation": [
+            {
+              "time": 0,
+              "value": 60,
+              "easing": "linear"
+            },
+            {
+              "time": 2,
+              "value": 120.0,
+              "easing": "ease_in_out_cubic"
+            },
+            {
+              "time": 4,
+              "value": 240,
+              "easing": "ease_in_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "orbit-6",
+        "type": "svg",
+        "source": "orbit.svg",
+        "width": 860,
+        "height": 860,
+        "position": [
+          540,
+          960
+        ],
+        "animation": {
+          "rotation": [
+            {
+              "time": 0,
+              "value": 75,
+              "easing": "linear"
+            },
+            {
+              "time": 2,
+              "value": 127.5,
+              "easing": "ease_in_out_cubic"
+            },
+            {
+              "time": 4,
+              "value": 255,
+              "easing": "ease_in_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "orbit-7",
+        "type": "svg",
+        "source": "orbit.svg",
+        "width": 860,
+        "height": 860,
+        "position": [
+          540,
+          960
+        ],
+        "animation": {
+          "rotation": [
+            {
+              "time": 0,
+              "value": 90,
+              "easing": "linear"
+            },
+            {
+              "time": 2,
+              "value": 135.0,
+              "easing": "ease_in_out_cubic"
+            },
+            {
+              "time": 4,
+              "value": 270,
+              "easing": "ease_in_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "orbit-8",
+        "type": "svg",
+        "source": "orbit.svg",
+        "width": 860,
+        "height": 860,
+        "position": [
+          540,
+          960
+        ],
+        "animation": {
+          "rotation": [
+            {
+              "time": 0,
+              "value": 105,
+              "easing": "linear"
+            },
+            {
+              "time": 2,
+              "value": 142.5,
+              "easing": "ease_in_out_cubic"
+            },
+            {
+              "time": 4,
+              "value": 285,
+              "easing": "ease_in_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "orbit-9",
+        "type": "svg",
+        "source": "orbit.svg",
+        "width": 860,
+        "height": 860,
+        "position": [
+          540,
+          960
+        ],
+        "animation": {
+          "rotation": [
+            {
+              "time": 0,
+              "value": 120,
+              "easing": "linear"
+            },
+            {
+              "time": 2,
+              "value": 150.0,
+              "easing": "ease_in_out_cubic"
+            },
+            {
+              "time": 4,
+              "value": 300,
+              "easing": "ease_in_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "orbit-10",
+        "type": "svg",
+        "source": "orbit.svg",
+        "width": 860,
+        "height": 860,
+        "position": [
+          540,
+          960
+        ],
+        "animation": {
+          "rotation": [
+            {
+              "time": 0,
+              "value": 135,
+              "easing": "linear"
+            },
+            {
+              "time": 2,
+              "value": 157.5,
+              "easing": "ease_in_out_cubic"
+            },
+            {
+              "time": 4,
+              "value": 315,
+              "easing": "ease_in_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "orbit-11",
+        "type": "svg",
+        "source": "orbit.svg",
+        "width": 860,
+        "height": 860,
+        "position": [
+          540,
+          960
+        ],
+        "animation": {
+          "rotation": [
+            {
+              "time": 0,
+              "value": 150,
+              "easing": "linear"
+            },
+            {
+              "time": 2,
+              "value": 165.0,
+              "easing": "ease_in_out_cubic"
+            },
+            {
+              "time": 4,
+              "value": 330,
+              "easing": "ease_in_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "orbit-12",
+        "type": "svg",
+        "source": "orbit.svg",
+        "width": 860,
+        "height": 860,
+        "position": [
+          540,
+          960
+        ],
+        "animation": {
+          "rotation": [
+            {
+              "time": 0,
+              "value": 165,
+              "easing": "linear"
+            },
+            {
+              "time": 2,
+              "value": 172.5,
+              "easing": "ease_in_out_cubic"
+            },
+            {
+              "time": 4,
+              "value": 345,
+              "easing": "ease_in_out_cubic"
+            }
+          ]
+        }
+      },
+      {
+        "id": "core",
+        "type": "ellipse",
+        "width": 166,
+        "height": 166,
+        "position": [
+          540,
+          960
+        ],
+        "fill": "$signal",
+        "animation": {
+          "scale": [
+            {
+              "time": 0,
+              "value": 1,
+              "easing": "ease_out_cubic"
+            },
+            {
+              "time": 2,
+              "value": 0.63,
+              "easing": "ease_in_out_cubic"
+            },
+            {
+              "time": 4,
+              "value": 1,
+              "easing": "ease_in_out_cubic"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
