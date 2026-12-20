@@ -1,0 +1,5 @@
+Motiokit product requirements
+
+GPT_Motion_PRD.docx is the original product brief under the project's
+working title. It covers the proposed scene format, MCP operations,
+rendering architecture, milestones and acceptance criteria.
