@@ -1,4 +1,4 @@
-"""Build the local plugin marketplace, standalone Agent Skill, Python CLI and npm archive."""
+"""Motiokit packages, optional agent skill, release checksums and signatures."""
 import argparse
 import hashlib
 import json
