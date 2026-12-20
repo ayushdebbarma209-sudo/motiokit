@@ -1,10 +1,15 @@
+# Build artifacts and local archives
 .build/
 diff/
+dist/
+
+# Runtime and Python caches
 .gpt-motion-cache/
 .motiokit-cache/
-dist/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Local documentation
 *.[mM][dD]
 !/README.md
