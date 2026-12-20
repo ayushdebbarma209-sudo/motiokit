@@ -1,0 +1,7 @@
+Point, Path, Motion
+
+reel.json     Editable 10-second scene at 1080 × 1920 and 30 fps
+assets/       SVG lettering, guides, geometric shapes and Motiokit wordmark
+
+The scene contains the color palette, layer order, transforms and keyframes.
+The corresponding MP4 and preview sheets are in ../output/.
