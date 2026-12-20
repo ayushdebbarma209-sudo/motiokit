@@ -1,0 +1,16 @@
+{
+  "name": "motiokit",
+  "version": "0.3.0",
+  "description": "Local motion graphics CLI, stdio MCP server and agent skill",
+  "private": true,
+  "bin": {
+    "motiokit": "bin/motiokit.cjs",
+    "motiokit-mcp": "bin/motiokit-mcp.cjs"
+  },
+  "files": [
+    "bin", "motion.py", "scene.py", "portable.py", "distribution.py", "native/main.swift",
+    "requirements.lock", "plugin.json", "mcp.json", ".claude-plugin", ".codex-plugin",
+    "codex-mcp.json", "skills/motiokit/SKILL.md"
+  ],
+  "engines": {"node": ">=18"}
+}

@@ -1,0 +1,11 @@
+{
+  "name": "motiokit",
+  "description": "Create and render editable motion graphics with Motiokit.",
+  "version": "0.3.0",
+  "mcpServers": {
+    "motiokit": {
+      "command": "python3",
+      "args": ["-B", "${CLAUDE_PLUGIN_ROOT}/motion.py", "--workspace", "${CLAUDE_PROJECT_DIR}", "serve"]
+    }
+  }
+}
