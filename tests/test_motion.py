@@ -58,6 +58,16 @@ class MotionServerTests(unittest.TestCase):
         self.call("create_project", expect_error=True, path=path)
         self.call("create_project", expect_error=True, path="../outside.json")
 
+    def test_edit_one_repeated_layer(self):
+        path = "sequence.json"
+        layer = {"type": "ellipse", "width": 20, "height": 20, "fill": "#111111",
+                 "id": "dot", "repeat": {"count": 3, "offset": [30, 0]}}
+        self.call("create_project", path=path, scene={"background": "#FFFFFF", "layers": [layer]})
+        self.call("edit_scene", path=path, layer_id="dot-2", patch={"fill": "#FF0000"})
+        self.assertEqual(self.call("inspect_scene", path=path, layer_id="dot-2")["fill"], "#FF0000")
+        self.assertEqual(self.call("inspect_scene", path=path, layer_id="dot-1")["fill"], "#111111")
+        self.assertEqual(self.call("inspect_scene", path=path)["scene"]["layers"], [layer])
+
     def test_unreviewed_export_preserves_output(self):
         self.call("create_project", path="project.json")
         output = self.root / "film.mp4"
