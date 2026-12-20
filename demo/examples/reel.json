@@ -975,8 +975,8 @@
       {
         "id": "wordmark",
         "type": "svg",
-        "width": 805,
-        "height": 116.198,
+        "width": 672,
+        "height": 135.8,
         "source": "assets/wordmark.svg",
         "animation": {
           "opacity": [

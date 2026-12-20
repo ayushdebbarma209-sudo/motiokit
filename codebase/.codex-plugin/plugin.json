@@ -4,5 +4,10 @@
   "description": "Create and render editable motion graphics with Motiokit.",
   "skills": "./skills/",
   "mcpServers": "./codex-mcp.json",
-  "requires_local_executor": true
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "Motiokit",
+    "shortDescription": "Create, revise and render motion graphics.",
+    "category": "Design"
+  }
 }

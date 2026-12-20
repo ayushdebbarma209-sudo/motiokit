@@ -56,8 +56,8 @@
 | MCP stdio | Exercised initialization, discovery, and all nine tools. Created a project, applied a design and scene, revised a layer by ID, and reopened it. |
 | Invalid edits | The opacity error identified `scene.layers[0].opacity`. The saved project survived the failed patch. Updates to either a layer or an SVG blocked reuse of the previous approval. |
 | Agent skill | The skill validator accepted [the local entry point](../codebase/skills/motiokit/SKILL.md). The agent reads the brief and authors the JSON. No remote model service is required by the server. |
-| Visual review | Reviewed the [eight-frame sheet](output/preview.png) and [transition samples](output/transitions.png). The incoming guides were delayed to clear the expanding color wipes. |
-| Full export | [Point, Path, Motion](output/reel.mp4) uses 44 layers and 10 SVG files. FFmpeg and OpenCV decoded all 300 frames at 1080 × 1920, 30 FPS, 10 seconds. The silent H.264 file is 7,553,336 bytes. |
+| Visual review | Reviewed the [eight-frame sheet](../demo/output/preview.png) and [transition samples](../demo/output/transitions.png). The incoming guides were delayed to clear the expanding color wipes. |
+| Full export | [Point, Path, Motion](../demo/output/reel.mp4) uses 44 layers and 10 SVG files. FFmpeg and OpenCV decoded all 300 frames at 1080 × 1920, 30 FPS, 10 seconds. The silent H.264 file is 7,553,336 bytes. |
 | Preview fidelity | Compared nine decoded frames with freshly rendered full-resolution PNGs at matching timestamps. Mean absolute channel differences ranged from 1.11 to 3.01 on a 0–255 scale. |
 | Repeatability | Two full exports and the repeated preview sheet matched byte for byte on this host. The movie SHA-256 is `1023f71450693d06a8c89258b51dbb33a713167ac9b417e38ba612e3c771e25f`. |
 | Timing | Full MCP renders took 23.15 and 14.22 seconds, excluding first compilation. These are individual observations with different cache conditions. |
@@ -97,7 +97,7 @@ The build completed and archive listings showed the lock in every package. PyPI 
 
 ## 20 December 2026 · Motiokit repository and package rebrand
 
-**Decision.** Put deployable runtime and packaging files in `codebase/`, documentation in `docs/`, demo assets and output in `demo/`, and regression checks in `tests/`. Keep the development security audit skill at `skills/security-audit/` outside release packages. Rename the plugin, MCP server, agent skill, npm commands, archives, cache settings, and release identity to Motiokit; bump the release to 0.3.0. Keep `motion.py` as the internal Python entry point so renderer imports and scene logic remain stable.
+**Decision.** Put deployable runtime and packaging files in `codebase/`, documentation in `docs/`, demo assets and output in `demo/`, and regression checks in `tests/`. Rename the plugin, MCP server, agent skill, npm commands, archives, cache settings, and release identity to Motiokit; bump the release to 0.3.0. Keep `motion.py` as the internal Python entry point so renderer imports and scene logic remain stable.
 
 **Evidence.** The six existing regression checks pass after the move. The package builder copies an explicit runtime file list and does not include project documents or demo output. The standalone skill now contains its own operating guidance and bundled CLI scripts.
 
@@ -106,3 +106,9 @@ The build completed and archive listings showed the lock in every package. PyPI 
 ## 20 December 2026 · Local repository cleanup
 
 **Decision.** Keep the source, tests, documentation, editable example, and sample renders in the project root. Move the generated `.build/` cache, existing `dist/` release artifacts, and the older root-level `logs.md` into a local `diff/` archive. Ignore `diff/` in Git so those machine-specific or superseded files stay local when a repository is connected. The package builder recreates `dist/` as needed.
+
+## Motiokit display name and demo refresh
+
+The Codex manifest now declares the same Motiokit display name as the portable plugin. The lowercase plugin and MCP identifiers stay stable. The three guide SVGs and closing wordmark now use outlined Motiokit lettering. The closing layer retains its ID and timing, with dimensions adjusted to the new artwork. The earlier media hashes above refer to the original reel.
+
+The scene validated and both sheets were reviewed, including the color changes and final hold. All six regression tests passed. The local package build includes the updated Codex manifest. The development-only audit tools were moved out of the tracked tree.

@@ -1,7 +1,5 @@
 # Motiokit agent instructions
 
-When the user requests Cloudflare’s `security-audit` skill in this workspace, load [its local instructions](skills/security-audit/SKILL.md).
-
 Read [prd.md](docs/prd.md) for scope and acceptance criteria. Use the [command guide](README.md) and [agent skill](codebase/skills/motiokit/SKILL.md) for the implemented workflow. [skills.md](docs/skills.md) contains the design and motion references. Record significant decisions, evidence, limitations, and follow-up work in [logs.md](docs/logs.md).
 
 ## Engineering workflow

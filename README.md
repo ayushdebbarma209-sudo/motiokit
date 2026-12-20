@@ -69,7 +69,6 @@ For client-specific setup, plugin and standalone skill packages, and release ver
 | [`demo/output/`](demo/output/) | Sample MP4 and preview images |
 | [`docs/`](docs/) | Requirements, installation, design references, and decision journal |
 | [`tests/`](tests/) | Regression checks |
-| [`skills/security-audit/`](skills/security-audit/) | Local development audit skill; excluded from release packages |
 
 ## Develop and package
 
