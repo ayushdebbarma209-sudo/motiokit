@@ -48,8 +48,15 @@ def build_cli(output):
 
 def plugin_tree(folder):
     folder.mkdir()
-    copy_files(folder, [*ENGINE, *MANIFESTS, SKILL, "package.json",
+    copy_files(folder, [*ENGINE, *MANIFESTS, "package.json",
                         "bin/motiokit.cjs", "bin/motiokit-mcp.cjs"])
+    if (ROOT / SKILL).is_file():
+        copy_files(folder, [SKILL])
+    else:
+        manifest = folder / ".codex-plugin/plugin.json"
+        metadata = json.loads(manifest.read_text(encoding="utf-8"))
+        metadata.pop("skills", None)
+        write_json(manifest, metadata)
     (folder / "bin/motiokit.cjs").chmod(0o755)
     (folder / "bin/motiokit-mcp.cjs").chmod(0o755)
 
@@ -132,9 +139,12 @@ def main():
         plugin = stage / "plugin"
         plugin_tree(plugin)
         build_marketplace(plugin, stage / "marketplace")
-        build_skill(plugin, stage / "skill")
         compress(stage / "marketplace", stage / "motiokit-plugin.zip")
-        compress(stage / "skill", stage / "motiokit-skill.zip")
+        if (plugin / SKILL).is_file():
+            build_skill(plugin, stage / "skill")
+            compress(stage / "skill", stage / "motiokit-skill.zip")
+        else:
+            print(f"Skipping optional agent skill because {SKILL} is missing")
         build_cli(stage / "motiokit.pyz")
         build_npm(plugin, stage)
         artifacts = sorted(path for path in stage.glob("motiokit*") if path.is_file())
