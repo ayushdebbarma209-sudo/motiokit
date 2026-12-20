@@ -8,13 +8,33 @@
 
 ## What it does
 
-- Draws rectangles, ellipses, and imported SVG artwork in ordered layers.
-- Animates position, scale, rotation, and opacity with keyframes and easing.
-- Resolves editable palette tokens in shape and background colors.
-- Validates scenes, previews a frame or contact sheet, and exports H.264 MP4.
-- Exposes the same nine operations through a CLI and a local stdio MCP server.
+- Editable text, SVG paths, shapes, PNG and JPEG images, and video layers
+- Strokes, gradients, shadows, blur, and vector masks
+- Parent transforms, reusable components, staggered copies, and beat-based loops
+- Animated colors, dimensions, corner radii, independent axis scaling, motion paths, Bézier easing, and springs
+- Local music, effects, and narration tracks mixed into MP4 or WebM exports
 
-The current runtime uses Python for scene validation and frame evaluation, Swift for native macOS rendering, and a portable SVG renderer on supported systems. FFmpeg handles video encoding. The renderer runs locally. Your agent supplies the creative plan.
+## Editable titles and audio
+
+![Night Shift title with animated audio bars](demo/output/title.png)
+
+[Watch Night Shift with sound](demo/output/night-shift.mp4) · [Inspect the scene](demo/examples/title.json) · [Review eight frames](demo/output/title-sheet.png)
+
+Use Python 3.10+ and run setup with the same interpreter that starts MCP. Extended scenes use the portable renderer on all platforms, including macOS. Check `extended_renderer.ready` in the capability response. Basic shapes and SVG scenes can still use native Swift. Text uses installed fonts, so type metrics can differ across computers.
+
+```sh
+python3 codebase/motion.py setup
+python3 codebase/motion.py --workspace demo validate_scene '{"path":"examples/title.json"}'
+python3 codebase/motion.py --workspace demo preview_frame '{"path":"examples/title.json","output":"output/title-check.png","time":1.25}'
+```
+
+After reviewing the PNG, substitute its preview ID below. Use fresh output paths. Each additional delivery transcodes the master. `contain` preserves the full scene with black padding. `cover` trims the edges to fill the frame. Adjust the scene layout separately when important elements would be cropped.
+
+```sh
+python3 codebase/motion.py --workspace demo render_video '{"path":"examples/title.json","output":"output/master.mp4","accepted_preview":"PASTE_PREVIEW_ID","deliveries":[{"output":"output/square.webm","resolution":[720,720],"fit":"contain"},{"output":"output/portrait.mp4","resolution":[1080,1920],"fit":"contain"}]}'
+```
+
+The [scene field guide](codebase/skills/motiokit/SKILL.md#scene-fields) covers layer properties, timing, direct asset downloads, and audio. The [original reel](demo/examples/reel.json) uses three repeat definitions for its 30 latitude, coil, and blade layers. Individual IDs such as `latitude-3` remain editable.
 
 ## Agent skill and starter scenes
 
@@ -63,7 +83,7 @@ Generate configuration for a dedicated project directory:
 python3 codebase/motion.py --workspace "/path/to/project" config mcp
 ```
 
-The server uses that directory as the project workspace. SVG paths are relative to the project JSON, and project and output paths stay inside the workspace. The nine tools are:
+The server uses that directory as the project workspace. SVG paths are relative to the project JSON, and project and output paths stay inside the workspace. The CLI and MCP server share these operations.
 
 | Tool | Purpose |
 | --- | --- |
@@ -75,7 +95,8 @@ The server uses that directory as the project workspace. SVG paths are relative 
 | `validate_scene` | Return actionable schema and asset errors |
 | `preview_frame` | Render a PNG at a selected time |
 | `preview_sheet` | Render a contact sheet of selected times |
-| `render_video` | Export an accepted scene to MP4 |
+| `import_asset` | Download a direct public HTTPS SVG, PNG, or JPEG into the workspace |
+| `render_video` | Export a reviewed revision to MP4 or WebM with optional delivery sizes |
 
 Replace `config mcp` with `config codex` for Codex TOML or `config claude` for Claude Code JSON.
 
@@ -84,8 +105,8 @@ Replace `config mcp` with `config codex` for Codex TOML or `config claude` for C
 | Path | Contents |
 | --- | --- |
 | [`codebase/`](codebase/) | CLI, MCP server, scene engine, renderers, manifests, and package builder |
-| [`demo/examples/`](demo/examples/) | Editable JSON scene and SVG artwork for *Point, Path, Motion* |
-| [`demo/output/`](demo/output/) | 10-second MP4, preview sheets, and transition frames |
+| [`demo/examples/`](demo/examples/) | JSON projects, SVG artwork, and an original audio track |
+| [`demo/output/`](demo/output/) | MP4 reels, preview sheets, and transition frames |
 | [`docs/`](docs/) | Original product requirements and acceptance criteria |
 | [`tests/`](tests/) | Regression tests for scene validation, animation, MCP edits, and preview approval |
 
