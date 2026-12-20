@@ -1,3 +1,5 @@
+"""Scene validation, SVG references, palette resolution and keyframe interpolation."""
+
 import tempfile
 import unittest
 from copy import deepcopy

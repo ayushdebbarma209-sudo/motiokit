@@ -1,4 +1,5 @@
-"""Regression checks for MCP edits, validation and preview revision handling."""
+"""MCP regression tests for saved edits, invalid patches and preview approval."""
+
 import json
 import subprocess
 import sys
